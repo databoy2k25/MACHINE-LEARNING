@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Meta -->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- SITE TITLE-->
+    <title>Home - Lifeband Life Coach Responsive Html5 Template</title>
+
+    <!-- FAV and TOUCH ICONS -->
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      href="assets/images/icons/apple-touch-icon.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="72x72"
+      href="assets/images/icons/apple-touch-icon-72x72.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="assets/images/icons/apple-touch-icon-114x114.png"
+    />
+
+    <!-- Styles-->
+    <link rel="stylesheet" href="assets/css/all-styles.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Loader -->
+    <div id="page-loader" class="bg-white">
+      <svg
+        class="loader"
+        width="32px"
+        height="32px"
+        viewBox="0 0 32 32"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          class="circle"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          cx="16"
+          cy="16"
+          r="14"
+        ></circle>
+      </svg>
+      <span class="loading-txt text-muted">Loading...</span>
+    </div>
+    <!-- Loader / End -->
+    {% include 'header.html' %}
+    <!-- Leaves -->
+
+    <!-- Leaves / End -->
+
+    <!-- /Mobile Menu Elements-->
+
+    <main class="main-content" style="margin-top: -100px">
+      <section class="section section-consultant-form pb120">
+        <div class="parallax-part">
+          <div class="bg-image">
+            <img
+              src="assets/images/other/free-consultant-bg.jpg"
+              alt="free-consultant"
+            />
+          </div>
+          <div class="consultant-text">
+            <h2 class="mb15">Hate Speech Detector</h2>
+          </div>
+          <!-- /.consultant-text-->
+        </div>
+        <!-- /.parallax-part-->
+
+        <div class="container">
+          <form
+            class="dropshadow"
+            action="{{url_for('predict')}}"
+            method="POST"
+          >
+            <!-- IF MAIL SENT SUCCESSFULLY -->
+
+            <!-- IF MAIL SENDING UNSUCCESSFULL -->
+
+            <div class="form-icon">
+              <i class="fi flaticon-note"></i>
+            </div>
+            <div class="row"></div>
+            <!-- /.row-->
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <textarea
+                    id="message"
+                    required
+                    name="comment"
+                    class="form-control"
+                    rows="8"
+                    placeholder="Your Text"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+            <!-- /.row-->
+            <center>
+              {% if prediction == 1%}
+            
+              {{user_comment}}
+			  <br>
+              <h2 style="color: red;">Hate Speech Detected</h2>
+              {% elif prediction == 0%}
+           
+              <h3>{{user_comment}}</h3>
+			  <br>
+              <h2 style="color: green;">No Hate Speech Detected</h2>
+              {% endif %}
+            </center>
+            <button type="submit" class="btn btn-send center-block mt15">
+              Predict
+            </button>
+          </form>
+        </div>
+        <!-- /.container-->
+      </section>
+      <!-- /.section-consultant-form-->
+    </main>
+
+    <a href="#" class="back-to-top"><i class="fa fa-angle-up"></i></a>
+
+    <!-- JS Libraries -->
+    <script src="assets/scripts/vendor/jquery-1.12.4.min.js"></script>
+
+    <!-- JS Plugins -->
+    <script src="assets/scripts/plugins.js"></script>
+
+    <!-- JS Core -->
+    <script src="assets/scripts/core.js"></script>
+  </body>
+</html>
